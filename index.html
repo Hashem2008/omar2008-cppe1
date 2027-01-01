@@ -41,7 +41,12 @@ pre{direction:ltr;text-align:left;margin:0 0 18px;padding:16px 18px;background:v
 .opts b{color:var(--soft);font-family:"IBM Plex Sans Arabic",sans-serif}
 .opts button[aria-pressed=true]{background:var(--pick);border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
 @media(hover:hover){.opts button:hover{border-color:var(--main)}}
-.nav{display:flex;gap:10px;margin-top:22px}
+.opts button.yes{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}.opts .yes span{color:var(--good);font-weight:600}
+.opts button.bad{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+#rvl{width:100%;margin-top:16px;border:2px solid var(--main);color:var(--main);font-weight:700}
+#ans{margin-top:12px;padding:12px 16px;background:var(--code);border-radius:8px}#ans p{margin:0}
+#ans code{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:600;unicode-bidi:isolate;direction:ltr;overflow-wrap:anywhere}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 #map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;direction:ltr}
 #map button{padding:0;position:relative;font-size:15px}
 #map .done{background:var(--pick)}
@@ -54,10 +59,12 @@ aside p{margin:0 0 10px}aside>button{width:100%;margin-top:14px}
 #ask button{width:100%;margin-top:6px}
 @media(max-width:800px){#exam{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:20px}#map{grid-template-columns:repeat(6,1fr)}}
 </style>
-<div id="note" hidden><span id="notet"></span><button id="peek">شوف الإجابات</button></div>
+<div id="note" hidden><span id="notet"></span><button id="peek" class="go"></button></div>
 <section id="exam">
   <div>
     <div id="q"></div>
+    <button id="rvl" aria-expanded="false">شوف الجواب</button>
+    <div id="ans" aria-live="polite" hidden></div>
     <div class="nav"><button id="prev">السابق</button><button id="next" class="go">التالي</button><button id="flag" aria-pressed="false">علّم للمراجعة</button></div>
   </div>
   <aside>
@@ -198,7 +205,7 @@ const adopt=o=>{if(!o)return null;if(o.v===3)return o;
   if(o.v===2)return{...fresh(),a:five(o.a),f:five(o.f),e:o.done?2:o.e,i:o.done?0:o.i};
   if(o.seed!==0||!o.a)return null;
   return{...fresh(),a:five([o.a]),f:five([o.f]),i:o.done?0:o.i||0,e:o.done?1:0}};
-let st,Q,A,F;
+let st,Q,A,F,open=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const right=(t,i)=>{const a=st.a[t][i]||[],k=TESTS[t][i].a;return a.length===k.length&&k.every(x=>a.includes(x))};
 const score=t=>TESTS[t].filter((_,i)=>right(t,i)).length;
@@ -208,6 +215,7 @@ function draw(){
   $('ver').textContent=res?'النتائج':`الامتحان ${NAME[st.e]} من ${N}`;
   $('note').hidden=res||!st.e;
   if(st.e)$('notet').textContent=`سلّمت الامتحان ${NAME[st.e-1]}: ${score(st.e-1)} من 30`;
+  if(st.e)$('peek').textContent=`شوف إجابات الامتحان ${NAME[st.e-1]}`;
   $('exam').hidden=res;$('result').hidden=!res;
   res?result():question();
 }
@@ -219,6 +227,12 @@ function question(){
   $('prev').disabled=i===0;$('next').disabled=i===29;
   $('flag').setAttribute('aria-pressed',!!F[i]);$('flag').textContent=F[i]?'شيل العلامة':'علّم للمراجعة';
   $('finish').textContent=`إنهاء الامتحان ${NAME[st.e]}`;
+  $('rvl').textContent=open?'اخفِ الجواب':'شوف الجواب';$('rvl').setAttribute('aria-expanded',open);
+  $('ans').hidden=!open;$('ans').innerHTML='';
+  if(open){
+    $('ans').innerHTML=`<p>الجواب الصحيح: ${q.a.map(k=>`<code>${'ABCD'[k]}: ${esc(q.o[k])}</code>`).join(' و ')}</p><p>${esc(RULES[i])}</p>`;
+    for(const b of $('q').querySelectorAll('[data-k]')){const k=+b.dataset.k;if(q.a.includes(k))b.classList.add('yes');else if(a.includes(k))b.classList.add('bad')}
+  }
   $('ask').hidden=true;
 }
 function result(){
@@ -229,7 +243,7 @@ function result(){
   $('rev').innerHTML=t<0?'':TESTS[t].map((q,i)=>{const r=right(t,i),a=st.a[t][i]||[],l=x=>x.map(k=>`<code>${'ABCD'[k]}: ${esc(q.o[k])}</code>`).join(' و ');
     return`<div class="r"><p class="${r?'ok':'no'}"><b>سؤال ${i+1}: ${r?'صح':a.length?'غلط':'بدون جواب'}</b></p><h3>${esc(q.t)}</h3>${q.c?`<pre tabindex="0">${hi(q.c)}</pre>`:''}${r||!a.length?'':`<p>جوابك: ${l(a)}</p>`}<p>الصحيح: ${l(q.a)}</p><p>${esc(RULES[i])}</p></div>`}).join('');
 }
-const go=i=>{st.i=Math.max(0,Math.min(29,i));save();question()};
+const go=i=>{open=false;st.i=Math.max(0,Math.min(29,i));save();question()};
 $('q').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k,i=st.i,m=Q[i].a.length;let a=A[i]||[];
   a=a.includes(k)?a.filter(x=>x!==k):[...a,k].slice(-m);A[i]=a;save();question();$('q').querySelector(`[data-k="${k}"]`).focus()};
 $('map').onclick=e=>{const b=e.target.closest('[data-q]');if(b){go(+b.dataset.q);$('q').scrollIntoView({block:'nearest'})}};
@@ -237,8 +251,9 @@ $('prev').onclick=()=>go(st.i-1);$('next').onclick=()=>go(st.i+1);
 $('flag').onclick=()=>{F[st.i]=!F[st.i];save();question()};
 $('finish').onclick=()=>{const n=30-Object.values(A).filter(x=>x.length).length;$('askt').textContent=n?`ضايل بدون جواب: ${n}. متأكد بدك تسلّم؟`:'جاوبت كل الأسئلة. بدك تسلّم؟';$('ask').hidden=false;$('yes').focus()};
 $('no').onclick=()=>{$('ask').hidden=true};
-$('yes').onclick=()=>{if(st.e===N-1){st.done=true;st.show=-1}else{st.e++;st.i=0}save();draw();scrollTo(0,0)};
-$('again').onclick=()=>{st=fresh();save();draw();scrollTo(0,0)};
+$('rvl').onclick=()=>{open=!open;question()};
+$('yes').onclick=()=>{open=false;if(st.e===N-1){st.done=true;st.show=N-1}else{st.e++;st.i=0}save();draw();scrollTo(0,0)};
+$('again').onclick=()=>{open=false;st=fresh();save();draw();scrollTo(0,0)};
 $('peek').onclick=()=>{st.view=true;st.show=st.e-1;save();draw();scrollTo(0,0)};
 $('back').onclick=()=>{st.view=false;save();draw();scrollTo(0,0)};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=+b.dataset.t;st.show=st.show===t?-1:t;save();result()};
