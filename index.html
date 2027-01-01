@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPPE1 Final Test</title>
+<meta name="description" content="امتحانات تدريبية لمادة C++ Essentials 1 (CPPE1): خمس امتحانات، كل واحد 30 سؤال، مع العلامة والشرح.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1a20);--ink:light-dark(#14272f,#e6eff1);--soft:light-dark(#4b626c,#a3b8bf);--line:light-dark(#c9d6da,#2e444d);--code:light-dark(#eef3f5,#16272f);--main:light-dark(#173f4f,#8fd0d6);--on:light-dark(#ffffff,#0b1a20);--pick:light-dark(#d9eef0,#1d4651);--good:light-dark(#14693a,#7fdaa0);--bad:light-dark(#a8201f,#ff9c94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:transparent;padding:6px 18px}
+button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+button.go{background:var(--main);color:var(--on);border-color:var(--main);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding:16px 20px;text-align:center;color:var(--soft)}
+main,header>div{max-width:1100px;margin:auto;padding:0 20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#173f4f;color:#fff;padding:18px 0}
+header>div{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+h1{font-size:32px;line-height:1.15;margin:0}
+#ver{font-size:17px}
+</style>
+<header><div><h1 dir="ltr">CPPE1 Final Test</h1><span id="ver"></span></div></header>
+<main>
+<style>
+#exam{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:36px;padding:28px 0 60px}
+#q h2{font-size:21px;line-height:1.4;margin:4px 0 16px;text-align:left}
+#num{color:var(--soft);font-size:15px}
+pre{direction:ltr;text-align:left;margin:0 0 18px;padding:16px 18px;background:var(--code);border-radius:8px;overflow-x:auto;font:15px/1.55 "IBM Plex Mono",Consolas,monospace}
+.k{color:light-dark(#1a4fa0,#8ebcff);font-weight:600}.s{color:light-dark(#9a3d12,#f5b183)}.n{color:light-dark(#0b6b5f,#77d8c6)}.p{color:light-dark(#6a2fa0,#cda6f5)}
+.opts{direction:ltr;display:grid;gap:10px}
+.opts button{display:flex;gap:14px;text-align:left;align-items:center;padding:10px 14px;font-family:"IBM Plex Mono",Consolas,monospace;overflow-wrap:anywhere}
+.opts b{color:var(--soft);font-family:"IBM Plex Sans Arabic",sans-serif}
+.opts button[aria-pressed=true]{background:var(--pick);border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+@media(hover:hover){.opts button:hover{border-color:var(--main)}}
+.nav{display:flex;gap:10px;margin-top:22px}
+#map{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;direction:ltr}
+#map button{padding:0;position:relative;font-size:15px}
+#map .done{background:var(--pick)}
+#map [aria-current]{border:2px solid var(--main);font-weight:700}
+#map .flag::after{content:"";position:absolute;top:4px;right:4px;width:9px;height:9px;border-radius:50%;background:#e08a00}
+aside p{margin:0 0 10px}aside>button{width:100%;margin-top:14px}
+#note:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+#note{margin:20px 0 0;padding:12px 16px;background:var(--pick);border-radius:8px}
+#ask{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#ask button{width:100%;margin-top:6px}
+@media(max-width:800px){#exam{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:20px}#map{grid-template-columns:repeat(6,1fr)}}
+</style>
+<div id="note" hidden><span id="notet"></span><button id="peek">شوف الإجابات</button></div>
+<section id="exam">
+  <div>
+    <div id="q"></div>
+    <div class="nav"><button id="prev">السابق</button><button id="next" class="go">التالي</button><button id="flag" aria-pressed="false">علّم للمراجعة</button></div>
+  </div>
+  <aside>
+    <p id="count"></p>
+    <div id="map"></div>
+    <button id="finish" class="go">إنهاء الامتحان</button>
+    <div id="ask" hidden><span id="askt"></span><button id="yes" class="go">سلّم الامتحان</button><button id="no">ارجع للأسئلة</button></div>
+  </aside>
+</section>
+<style>
+#result{padding:32px 0 60px}
+#score{display:flex;flex-wrap:wrap;gap:20px 48px}
+#score strong{display:block;font-size:48px;line-height:1.1;direction:ltr}
+#score p{margin:0}
+.acts [aria-pressed=true]{background:var(--pick);border-color:var(--main)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.r{border-top:1px solid var(--line);padding:22px 0}
+.r h3{font-size:18px;line-height:1.4;margin:0 0 12px;direction:ltr;text-align:left}
+.r p{margin:4px 0}.r code{font-family:"IBM Plex Mono",Consolas,monospace;font-weight:600;unicode-bidi:isolate;direction:ltr;overflow-wrap:anywhere}
+.ok{color:var(--good)}.no{color:var(--bad)}
+</style>
+<section id="result" hidden>
+  <div id="score"></div>
+  <div class="acts" id="tabs"></div>
+  <div class="acts"><button id="back" class="go">ارجع للامتحان</button><button id="again">أعد من البداية</button></div>
+  <div id="rev" hidden></div>
+</section>
+</main>
+<footer>إعداد <bdi>Omar2008</bdi></footer>
+<script id="engine">
+// Seed 0 is the original final test. Any other seed gives a changed version, with the answer computed here.
+const CF='Compilation fails', IO='#include <iostream>\n', NS='using namespace std;\n', STR='#include <string>\n', VEC='#include <vector>\n';
+const OUT='What is the output of the following snippet?', SCR='What is printed on the screen when the following code is run?';
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const num=x=>String(Number(x.toPrecision(6)));
+const RULES=['الأسّ لازم يكون عدد صحيح، واللاحقة المسموحة هي f أو l.','البادئة 0x للست عشري و0b للثنائي و0 للثماني، وكل نظام إله خاناته.','الاسم ببلّش بحرف أو شرطة سفلية، بدون فراغات، وما بكون كلمة محجوزة.','التخزين بمتغيّر int بحذف الكسر بدون تقريب.','احسب باقي كل قسمة لحالها وبعدين اجمع.','كل if بتفحص القيمة الجديدة بعد تعديل اللي قبلها.','عدّ كم مرة بتنفّذ الحلقة وزيد k بكل مرة.','i++ بتعطي القيمة القديمة، وبعدها cin بستبدل قيمة i.','بعد ما تتغيّر i بتكمل الدورة وبتزيد k كمان مرة.','do while بتنفّذ الجسم أول، وبعدين بتفحص الشرط.','بتدخل عند الحالة المطابقة وبتكمل لحد أول break.','احسب b1 ثم b2 ثم b3، و! بتشتغل قبل && و||.','^ بتعطي 1 للخانات المختلفة، و| للي فيها أي 1، و& للي فيهم الاثنين 1.','الإزاحة لليمين بتقسم على 2 لكل خانة، ولليسار بتضرب.','الإزاحة لليمين بتقسم على 2 لكل خانة، ولليسار بتضرب.','data() + n بتأشّر على العنصر اللي فهرسه n.','فرق المؤشّرين هو عدد العناصر بينهم.','القيمة x بتختصر من القسمة، والناتج بنخزن كعدد صحيح.','الدوال بتمرّر عنوان نفس الحرف، وdo1 بتقرأه.','كل معامل ناقص بياخد قيمته الافتراضية.','الدالة بتكرّر النص r مرات، والمعامل الناقص بياخد الافتراضي.','نوع المعاملات بحدّد أي نسخة بتنادى، والناتج int.','التبديل بالعناوين بغيّر عناصر المتّجه نفسه.','كل مؤشّر بالمتّجه إله خانته، والقيمة بتنحسب من i.','static_cast لازم يكون معها النوع بين < >، وقسمة int على int بتحذف الكسر.','static_cast لازم يكون معها النوع، والإزاحة بتشتغل على الأعداد الصحيحة بس.','append بتعدّل النص أول، وبعدها length() بتقرأ الطول الجديد.','تابع محتوى كل متغيّر بعد كل swap.','Planet بتنحسب مرة وحدة عند التعريف، وما بتتغيّر مع Galaxy.','<< بتسبق ==، فبدون أقواس المقارنة بتصير مع cout. وما في مقارنة بين string وint.'];
+function make(seed){
+  const R=rng(seed*7919+17), O=seed===0;
+  const pick=a=>a[Math.floor(R()*a.length)], P=(o,a)=>O?o:pick(a);
+  const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  // one question: t text, c code, a answer, o original options in order, d wrong options for changed versions
+  const Q=(t,c,a,o,d)=>{a=String(a);
+    if(O)return{t,c,o,a:[o.indexOf(a)]};
+    const s=new Set([a]),n=Number(a);
+    for(const x of d.map(String))if(s.size<4)s.add(x);
+    if(a!==''&&!isNaN(n))for(const k of[1,2,-1,3,4])if(s.size<4)s.add(num(n+k));
+    const l=shuf([...s]);return{t,c,o:l,a:[l.indexOf(a)]}};
+  const M=(t,o,a,good,bad)=>{if(O)return{t,c:'',o,a};
+    const g=shuf(good).slice(0,2),l=shuf([...g,...shuf(bad).slice(0,2)]);return{t,c:'',o:l,a:g.map(x=>l.indexOf(x)).sort()}};
+  const L=[
+  ()=>M('Which of the following strings represent a legal floating point literal? (Select two answers.)',['1E-1','2.2f','2.2d','1.2e1.2'],[0,1],POOL.f[0],POOL.f[1]),
+  ()=>M('Which of the following strings represent a legal integer literal? (Select two answers.)',["b'11001111'",'0b101010','-111222333','x12FE'],[1,2],POOL.i[0],POOL.i[1]),
+  ()=>M('Which of the following strings represent a legal variable name? (Select two answers.)',['1myVariable','my Variable 1','myVariable1','my_variable_1'],[2,3],POOL.v[0],POOL.v[1]),
+  ()=>{const[a,b]=P([1,5],[[1,4],[7,2],[9,4],[3,4],[11,4],[13,5],[9,10],[17,5]]),q=a/b,t=Math.trunc(q);
+    return Q('What is the value of the i variable?',`float x = ${a}.0 / ${b}.0;\nint i = x;`,t,['0','5.0','0.20','1'],[t+1,q.toFixed(2),b+'.0'])},
+  ()=>{const a=P(2,[1,2,4,7,8]),b=P(3,[3,4,5]),c=P(5,[5,6,9,11]),d=P(3,[2,3,4,7]),k=a%b+c%d;
+    return Q('What is the value of the k variable?',`int k = ${a} % ${b} + ${c} % ${d};`,k,['1','2','0','4'],[a%b,c%d,(a+c)%b])},
+  ()=>{const s=P(3,[2,3,4,5,6]),m=P(3,[2,3,4,5]),z=P(5,[5,7,9]);let k=s;if(k!=m)k--;if(k==m)k++;
+    return Q(SCR,IO+NS+`int main() {\n  int k = ${s};\n  if (k > 0) {\n    if (k != ${m})\n      k--;\n    if (k == ${m})\n      k++;\n  }\n  if (k < 0) {\n    k = ${z};\n  }\n  cout << k;\n}`,k,['4','5','3','2'],[s-1,s,s+1,z])},
+  ()=>{const s=P(1,[0,1,2,3]),n=P(3,[4,5,6,7,8]),d=P(2,[2,3]),k=s+Math.ceil(n/d);
+    return Q(SCR,IO+NS+`int main() {\n  int i, k = ${s};\n  for (i = 0; i < ${n}; i += ${d})\n    k++;\n  cout << k;\n}`,k,['2','3','4','1'],[k-1,k+1,s+n])},
+  ()=>{const i=P(2,[1,2,3,4]),d=P(3,[2,3,4,5,6]),j=i,k=i+1;
+    return Q(`What is the output of the following program if a digit ${d} followed by Enter is entered through the keyboard?`,IO+NS+`int main() {\n  int i = ${i}, j = i++, k = i++;\n  cin >> i;\n  cout << k - i << j - i;\n}`,`${k-d}${j-d}`,['0-2','0-1','-10','-1-2'],[`${j-d}${k-d}`,`${k-d+1}${j-d+1}`,`${k-d}${j-d-1}`,`${k-d-1}${j-d}`])},
+  ()=>{const m=P(1,[0,2,3,4,5]),s=P(1,[1,2]);let i=0,k=0;while(i==0){if(k>m)i=k;k+=s}
+    return Q('What is the final value of the k variable?',IO+NS+`int main() {\n  int i = 0, k = i;\n  while (i == 0) {\n    if (k > ${m})\n      i = k;\n    ${s==1?'++k':'k += 2'};\n  }\n  cout << k;\n}`,k,['1','4','3','2'],[k-s,k+1,m])},
+  ()=>{const m=P(1,[1,2,3]),n=P(2,[2,3,4,5]);let i=1,k=0;do{k++;if(k>m)i=k}while(i<n);
+    return Q(SCR,IO+NS+`int main() {\n  int i = 1, k = i & 0;\n  do {\n    k++;\n    if (k > ${m})\n      i = k;\n  } while (i < ${n});\n  cout << k;\n}`,k,['4','1','2','3'],[k-1,k+1,k+2])},
+  ()=>{const i0=P(1,[1,2]),s=P(1,[0,1,2]),x=P([1,2,3],[[1,2,3],[2,3,4],[3,1,5],[2,4,1]]),br=P(true,[true,false]);let i=i0;const k=i<<s;
+    if(k==1){i+=x[0];if(!br)i+=x[1]}else if(k==2)i+=x[1];else i+=x[2];
+    return Q(SCR,IO+NS+`int main() {\n  int i = ${i0}, k = i << ${s};\n  switch (k) {\n  case 1:\n    i += ${x[0]};\n${br?'    break;\n':''}  case 2:\n    i += ${x[1]};\n    break;\n  default:\n    i += ${x[2]};\n  }\n  cout << i;\n}`,i,['1','2','4','3'],[i0,i0+x[0],i0+x[1],i0+x[2]])},
+  ()=>{const a=P(true,[true,false]),b=P(false,[true,false]),c=P(true,[true,false,false]),n=P(true,[true,false]),b1=!a,b2=(n?!b1:b1)&&b,b3=b2||c;
+    return Q(OUT,IO+NS+`int main() {\n  bool b1 = !${a};\n  bool b2 = ${n?'!':''}b1 && ${b};\n  bool b3 = b2 || ${c};\n  if (b3)\n    cout << "true";\n  else\n    cout << "false";\n}`,b3,['0','false','true','1'],['true','false','0','1'])},
+  ()=>{const a=P('0x02',['0x03','0x05','0x06','0x0A']),b=P('001',['002','003','006']),f={'^':(x,y)=>x^y,'|':(x,y)=>x|y,'&':(x,y)=>x&y},p=P('^',['^','|','&']),q=P('|',['|','^']),r=P('&',['&','|','^']),z=P(0,[1,2,3,4]),A=parseInt(a,16),B=parseInt(b,8),c=f[p](A,B),d=f[q](c,A),e=f[r](d,z);
+    return Q(SCR,IO+NS+`int main() {\n  int a = ${a}, b = ${b};\n  int c = a ${p} b;\n  int d = c ${q} a;\n  int e = d ${r} ${z};\n  cout << e;\n}`,e,['4','1','2','0'],[d,c,A+B,0])},
+  ()=>{const a=P(2,[2,3,4,5,6]),b=a>>1,c=a>>b,d=1<<c,y=P('d',['b','c','a','d']),e=d>>{a,b,c,d}[y];
+    return Q(OUT,IO+NS+`int main() {\n  int a = ${a}, b = a >> 1;\n  int c = a >> b;\n  int d = 1 << c;\n  int e = d >> ${y};\n  cout << e;\n}`,e,['1','0','2','4'],[d,c,b,0])},
+  ()=>{const a=P(2,[2,3,4,5,6]),x=P('b >> a',['b >> a','a >> b','b >> 1']),b=a>>1,c=x=='b >> a'?b>>a:x=='a >> b'?a>>b:b>>1,d=1<<c,y=P('d',['b','c','d']),e=d<<{b,c,d}[y];
+    return Q(SCR,IO+NS+`int main() {\n  int a = ${a}, b = a >> 1;\n  int c = ${x};\n  int d = 1 << c;\n  int e = d << ${y};\n  cout << e;\n}`,e,['1','4','2','0'],[d,c,e*2,b])},
+  ()=>{const v=P(['1e-1','1e0','1e1'],[['1e0','1e1','1e2'],['5e-1','2e0','1e1'],['1e1','1e0','1e-1'],['2e1','5e0','5e-1']]),[i,j]=P([2,1],[[2,0],[0,2],[1,0],[0,1],[1,2]]),x=v[j]-v[i];
+    return Q(SCR,IO+VEC+NS+`int main() {\n  vector<double> arr = {${v.join(', ')}};\n  double *ptr = arr.data() + ${i};\n  cout << arr[${j}] - *ptr;\n}`,num(x),['9','-9','-0.9','0.9'],[num(-x),num(x/10),num(-x/10)])},
+  ()=>{const n=P(5,[7,8,9]),a=P(2,[1,2,3]),b=P(2,[1,2,3]),[e,r]=P(['chr2 - text.data()',a+b],[['chr2 - text.data()',a+b],['chr2 - chr1',b],['chr1 - chr2',-b]]);
+    return Q(OUT,IO+VEC+NS+`int main() {\n  vector<char> text(${n});\n  char *chr1 = text.data() + ${a},\n       *chr2 = chr1 + ${b};\n  cout << ${e};\n}`,r,['3','4','1','2'],[a+b,b,-b,a,n])},
+  ()=>{const f=P('.5',['.5','.25','.125']),m=P(1,[1,2,3]),u=P(1,[2,3,4,5]),n=P(1,[1,2]),r=Math.trunc(m/Number(f));
+    return Q(OUT,IO+NS+`double eval(double x) {\n  return ${m==1?'':m+' * '}x / (${f} * x);\n}\nvoid use(double n) {\n  int v = ${u} / n;\n  v = eval(v);\n  cout << v;\n}\nint main() { use(${n}.f); }`,r,['4','8','2','0'],[r*2,r/2,Math.trunc(u/n),0])},
+  ()=>{const s=P('1',['2','3','5','b','d','K']),k=P(0,[0,1,2]),c=x=>String.fromCharCode(s.charCodeAt(0)+x);
+    return Q(OUT,IO+NS+`char do1(char *x) { return *x${k?' + '+k:''}; }\nchar *do2(char *y) { return y; }\nchar *do3(char &z) { return &z; }\nint main() {\n  char sign = '${s}';\n  cout << do1(do2(do3(sign)));\n}`,c(k),['4','1','0','2'],[c(0),c(1),c(2),c(3)])},
+  ()=>{const g=P(0,[0,1,2]),h=P(1,[1,2,3]),a=P(1,[1,2,4]),b=P(2,[2,3]),c=P(3,[2,3,5]),p=P('+',['+','*']),f=(x=g,y=h)=>p=='+'?y+x:y*x,r=f()+f(a)+f(b,c);
+    return Q(OUT,IO+NS+`float combine(float x1 = ${g}.0, int x2 = ${h}.0) {\n  return x2 ${p} x1;\n}\nint main() {\n  cout << combine() + combine(${a}.) +\n              combine(${b}., ${c}.);\n}`,r,['4','2','8','3'],[f(a)+f(b,c),f(b,c),r+1])},
+  ()=>{const s=P('x',['x','y','z']),r=P(1,[1,2]),t=P('a',['a','b','ab']),n=P(0,[0,2,3,-1]),v=n==-1?s.repeat(r):t.repeat(n||r);
+    return Q(SCR,IO+STR+NS+`string replicate(string s = "${s}", int r = ${r}) {\n  string t;\n  while (r--)\n    t += s;\n  return t;\n}\nint main() {\n  string pattern = "${t}";\n  cout << replicate(${n==-1?'':n?'pattern, '+n:'pattern'});\n}`,v,['a','x','xa','ax'],[t,s,s+t,t+s,t+t])},
+  ()=>{const j=P(1,[1,2,3]),i=P(2,[2,3,4]),[x,y]=P(['c','a'],[['a','d'],['d','b'],['b','c'],['e','a']]),[u,w]=P([4,2],[[6,2],[5,2],[9,3],[3,4]]),A=i*j,B=y.charCodeAt(0)-x.charCodeAt(0),C=Math.trunc(u/w);
+    return Q(OUT,IO+NS+`int op(int i, int j = ${j}) { return i * j; }\nint op(char a, char b) { return b - a; }\nint op(float x, float y) { return x / y; }\nint main() {\n  cout << op(${i}) << op('${x}', '${y}')\n       << op(${u}.f, ${w}.f);\n}`,`${A}${B}${C}`,['222','2-22','01-2','2-48'],[`${A}${-B}${C}`,`${A}${B}${u*w}`,`${i+j}${B}${C}`,`${A}${B}${C+1}`])},
+  ()=>{const v=P([3,2,1],[[5,7,9],[4,6,8],[1,2,3],[9,5,1]]),[a,b]=P([0,2],[[0,1],[1,2],[0,2]]),c=P(1,[0,1,2]),w=[...v];[w[a],w[b]]=[w[b],w[a]];
+    return Q(OUT,IO+VEC+NS+`void swap(float *x, float *y) {\n  float z = *x;\n  *x = *y;\n  *y = z;\n}\nint main() {\n  vector<float> t = {${v.map(x=>x+'.').join(', ')}};\n  swap(&t[${a}], &t[${b}]);\n  cout << t[${c}];\n}`,w[c],['2','0','3','1'],[...v,0])},
+  ()=>{const[e,f]=P(['i',x=>x],[['i',x=>x],['i * 2',x=>x*2],['i + 1',x=>x+1],['i * i',x=>x*x],['10 * i',x=>10*x]]),j=P(1,[0,1,2]),r=f(j);
+    return Q(OUT,IO+VEC+NS+`int main() {\n  vector<float *> ft = {new float[1],\n                        new float[1],\n                        new float[1]};\n  for (int i = 0; i < 3; i++) {\n    float *p = ft[i];\n    *p = ${e};\n  }\n  cout << *ft[${j}];\n  for (int i = 0; i < 3; i++) {\n    delete[] ft[i];\n  }\n}`,r,['1',CF,'0','2'],[CF,r+1,f(2),f(0)])},
+  ()=>{const s=P(1,[1,2,4]),i=P(2,[2,3,5,6]),f=P(4,[2,4,8]),T=P('',['','<float>','<int>']),h=Math.trunc(i/2),q=i/s,z=(T=='<int>'?Math.trunc(q):q)+h+i/f;
+    return Q(OUT,IO+NS+`int main() {\n  short s = ${s};\n  int i = ${i};\n  float f = ${f}.;\n  cout << i / static_cast${T}(s) + i / 2 + i / f;\n  return 0;\n}`,T?num(z):CF,['4','3',CF,'3.5'],[T?CF:num(z),num(Math.trunc(z)),num(q+i/2+i/f),num(z+1),num(z+.5)])},
+  ()=>{const i=P(2,[4,5,6,8]),f=P(1,[3,7,9]),n=P(1,[1,2]),e=P('static_cast(i)',['static_cast(i)','static_cast<int>(f)','static_cast<float>(i)','static_cast<int>(i)']),r=e=='static_cast<int>(f)'?f>>n:e=='static_cast<int>(i)'?i>>n:CF;
+    return Q(OUT,IO+NS+`int main() {\n  int i = ${i};\n  float f = ${f};\n  cout << (${e} >> ${n});\n}`,r,['1.0','1',CF,'0'],[CF,i>>n,f>>n,num(i/2**n),0,i<<n,f<<n])},
+  ()=>{const s=P('123',['1234','abc','xyz','4567']),a=P(2,[1,2]),b=P(2,[1,2,3]),x=s+s.slice(a),r=x+x[x.length-b];
+    return Q(OUT,IO+STR+NS+`int main() {\n  string s = "${s}";\n  s.append(s.substr(${a}))\n      .push_back(s[s.length() - ${b}]);\n  cout << s;\n}`,r,['12312323','12333',CF,'12233'],[CF,x,s+s+s.slice(-b),x+x[0]])},
+  ()=>{const[a,b]=P(['brick','block'],[['apple','grape'],['north','south'],['black','white'],['first','third']]),sw=P(['s1.swap(s2)','s2.swap(s)','s.swap(s2)'],[['s1.swap(s2)','s2.swap(s)','s.swap(s1)'],['s1.swap(s)','s2.swap(s1)','s.swap(s2)'],['s2.swap(s)','s1.swap(s2)','s.swap(s1)']]),w=P('s1',['s1','s2','s']),m={s1:a,s2:b,s:''},g=x=>x?'the program outputs '+x:'the program outputs nothing';
+    for(const l of sw){const[,x,y]=l.match(/(\w+)\.swap\((\w+)\)/);[m[x],m[y]]=[m[y],m[x]]}
+    return Q(OUT,IO+STR+NS+`int main() {\n  string s1 = "${a}";\n  string s2 = "${b}";\n  string s;\n${sw.map(x=>'  '+x+';\n').join('')}  cout << ${w};\n}`,g(m[w]),['the program causes an error','the program outputs 0','the program outputs a','the program outputs block'],[g(a),g(b),g(''),'the program causes an error'])},
+  ()=>{const g=P(1,[1,2,3]),p=P(2,[1,2,3]),m=P(2,[2,3]),u=P('Planet++',['Planet++','Planet--','Planet += 2']),G=g*m,q=g+p+(u=='Planet++'?1:u=='Planet--'?-1:2),w=P(0,[0,1]);
+    return Q(OUT,IO+NS+`namespace Universe {\nint Galaxy = ${g};\n}\nnamespace Universe {\nint Planet = Galaxy + ${p};\n}\nint main() {\n  Universe::Galaxy *= ${m};\n  {\n    using namespace Universe;\n    ${u};\n  }\n  cout << Universe::${w?'Planet':'Galaxy'}\n       << Universe::${w?'Galaxy':'Planet'};\n}`,w?`${q}${G}`:`${G}${q}`,[CF,'42','24','23'],[CF,w?`${G}${q}`:`${q}${G}`,w?`${g+p}${G}`:`${G}${g+p}`,w?`${q}${g}`:`${g}${q}`,`${G+1}${q+1}`])},
+  ()=>{const i=P(2,[2,3,5,7]),k=P(i,[i,i,i+1]),[e,v]=P(['s == i',CF],[['s == i',CF],['(s == i)',CF],['(s == to_string(i))',+(i==k)],[`(s == "${i}")`,+(i==k)],[`s == "${i}"`,CF],['(s != to_string(i))',+(i!=k)]]);
+    return Q(OUT,IO+STR+NS+`int main() {\n  int i = ${i};\n  string s = "${k}";\n  cout << ${e};\n}`,v,[CF,'1','The program causes runtime error','0'],[CF,'1','The program causes runtime error','0'])}
+  ];
+  return L.map(f=>f());
+}
+const POOL={
+  f:[['1E-1','2.2f','3.5e2','.5','7.','6.02e23','4e+3','0.25F','9.0L'],['1.2e1.2','E14','2.5e','e-3','5f','3.1.4','2,5']],
+  i:[['0b101010','-111222333','0x12FE','077',"1'000'000",'42u','0XAB','-25L'],["b'11001111'",'x12FE','089','0b102','0xGH','12FE','1,000']],
+  v:[['myVariable1','my_variable_1','_count','Total2','Return','x_1','intValue'],['1myVariable','my Variable 1','my-variable','return','2nd_value','class','value#1','int']]
+};
+const ORIG=make(0);
+// Tests 2 to 5: one fixed seed per question. Each correct answer differs from the one in the test before it.
+const SEEDS=[
+[4, 10, 3, 1, 20, 46, 1, 7, 1, 3, 53, 4, 9, 15, 2, 8, 2, 16, 3, 3, 1, 91, 180, 10, 194, 2, 5, 27, 72, 74],
+[17, 74, 41, 6, 63, 152, 2, 3, 2, 5, 18, 11, 16, 3, 32, 19, 6, 25, 1, 43, 7, 128, 12, 29, 3, 60, 6, 54, 24, 15],
+[64, 133, 78, 9, 413, 2, 4, 19, 3, 9, 184, 12, 13, 24, 30, 10, 5, 12, 6, 94, 21, 10, 2, 18, 5, 40, 12, 132, 77, 3],
+[9, 1, 1, 14, 9, 63, 25, 10, 9, 11, 40, 22, 63, 5, 18, 6, 41, 2, 7, 67, 151, 1, 15, 1, 9, 10, 20, 190, 190, 6]
+];
+const TESTS=[ORIG,...SEEDS.map(l=>l.map((s,i)=>make(s)[i]))];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='cppe1-final-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hi=c=>c.replace(/(#include <\w+>)|("[^"]*"|'[^']*')|\b(int|float|double|char|bool|short|void|using|namespace|return|if|else|for|while|do|switch|case|default|break|new|delete|true|false|static_cast)\b|(\b0x\w+|\b\d[\w.]*|\.\d+)|([&<>])/g,(m,p,s,k,n)=>{const t=p?'p':s?'s':k?'k':n?'n':'';return t?`<span class="${t}">${esc(m)}</span>`:esc(m)});
+const N=TESTS.length,NAME=['الأول','الثاني','الثالث','الرابع','الخامس'];
+const five=(l=[])=>TESTS.map((_,t)=>l[t]||{});
+const fresh=()=>({v:3,e:0,i:0,a:five(),f:five(),done:false,view:false,show:0});
+// Progress saved by earlier releases of this page is carried over.
+const adopt=o=>{if(!o)return null;if(o.v===3)return o;
+  if(o.v===2)return{...fresh(),a:five(o.a),f:five(o.f),e:o.done?2:o.e,i:o.done?0:o.i};
+  if(o.seed!==0||!o.a)return null;
+  return{...fresh(),a:five([o.a]),f:five([o.f]),i:o.done?0:o.i||0,e:o.done?1:0}};
+let st,Q,A,F;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const right=(t,i)=>{const a=st.a[t][i]||[],k=TESTS[t][i].a;return a.length===k.length&&k.every(x=>a.includes(x))};
+const score=t=>TESTS[t].filter((_,i)=>right(t,i)).length;
+function draw(){
+  Q=TESTS[st.e];A=st.a[st.e];F=st.f[st.e];
+  const res=st.done||st.view;
+  $('ver').textContent=res?'النتائج':`الامتحان ${NAME[st.e]} من ${N}`;
+  $('note').hidden=res||!st.e;
+  if(st.e)$('notet').textContent=`سلّمت الامتحان ${NAME[st.e-1]}: ${score(st.e-1)} من 30`;
+  $('exam').hidden=res;$('result').hidden=!res;
+  res?result():question();
+}
+function question(){
+  const i=st.i,q=Q[i],a=A[i]||[],n=Object.values(A).filter(x=>x.length).length;
+  $('q').innerHTML=`<div id="num">سؤال ${i+1} من 30</div><h2 dir="ltr">${esc(q.t)}</h2>${q.c?`<pre tabindex="0">${hi(q.c)}</pre>`:''}<div class="opts">${q.o.map((o,k)=>`<button data-k="${k}" aria-pressed="${a.includes(k)}"><b>${'ABCD'[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>`;
+  $('map').innerHTML=Q.map((_,k)=>`<button data-q="${k}" class="${(A[k]||[]).length?'done':''} ${F[k]?'flag':''}" ${k===i?'aria-current="true"':''} aria-label="سؤال ${k+1}">${k+1}</button>`).join('');
+  $('count').textContent=`جاوبت ${n} من 30`;
+  $('prev').disabled=i===0;$('next').disabled=i===29;
+  $('flag').setAttribute('aria-pressed',!!F[i]);$('flag').textContent=F[i]?'شيل العلامة':'علّم للمراجعة';
+  $('finish').textContent=`إنهاء الامتحان ${NAME[st.e]}`;
+  $('ask').hidden=true;
+}
+function result(){
+  const n=st.done?N:st.e,t=st.show,T=TESTS.slice(0,n).map((_,k)=>k);
+  $('score').innerHTML=T.map(k=>{const c=score(k);return`<div><strong>${Math.round(c/30*100)}%</strong><p>${NAME[k]}: ${c} من 30</p></div>`}).join('');
+  $('tabs').innerHTML=T.map(k=>`<button data-t="${k}" aria-pressed="${k===t}">إجابات ${NAME[k]}</button>`).join('');
+  $('back').hidden=st.done;$('rev').hidden=t<0;
+  $('rev').innerHTML=t<0?'':TESTS[t].map((q,i)=>{const r=right(t,i),a=st.a[t][i]||[],l=x=>x.map(k=>`<code>${'ABCD'[k]}: ${esc(q.o[k])}</code>`).join(' و ');
+    return`<div class="r"><p class="${r?'ok':'no'}"><b>سؤال ${i+1}: ${r?'صح':a.length?'غلط':'بدون جواب'}</b></p><h3>${esc(q.t)}</h3>${q.c?`<pre tabindex="0">${hi(q.c)}</pre>`:''}${r||!a.length?'':`<p>جوابك: ${l(a)}</p>`}<p>الصحيح: ${l(q.a)}</p><p>${esc(RULES[i])}</p></div>`}).join('');
+}
+const go=i=>{st.i=Math.max(0,Math.min(29,i));save();question()};
+$('q').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k,i=st.i,m=Q[i].a.length;let a=A[i]||[];
+  a=a.includes(k)?a.filter(x=>x!==k):[...a,k].slice(-m);A[i]=a;save();question();$('q').querySelector(`[data-k="${k}"]`).focus()};
+$('map').onclick=e=>{const b=e.target.closest('[data-q]');if(b){go(+b.dataset.q);$('q').scrollIntoView({block:'nearest'})}};
+$('prev').onclick=()=>go(st.i-1);$('next').onclick=()=>go(st.i+1);
+$('flag').onclick=()=>{F[st.i]=!F[st.i];save();question()};
+$('finish').onclick=()=>{const n=30-Object.values(A).filter(x=>x.length).length;$('askt').textContent=n?`ضايل بدون جواب: ${n}. متأكد بدك تسلّم؟`:'جاوبت كل الأسئلة. بدك تسلّم؟';$('ask').hidden=false;$('yes').focus()};
+$('no').onclick=()=>{$('ask').hidden=true};
+$('yes').onclick=()=>{if(st.e===N-1){st.done=true;st.show=-1}else{st.e++;st.i=0}save();draw();scrollTo(0,0)};
+$('again').onclick=()=>{st=fresh();save();draw();scrollTo(0,0)};
+$('peek').onclick=()=>{st.view=true;st.show=st.e-1;save();draw();scrollTo(0,0)};
+$('back').onclick=()=>{st.view=false;save();draw();scrollTo(0,0)};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=+b.dataset.t;st.show=st.show===t?-1:t;save();result()};
+let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+st=adopt(s)||fresh();draw();
+}
+</script>
+</body>
+</html>
